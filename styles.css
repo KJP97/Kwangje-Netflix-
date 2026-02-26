@@ -1,0 +1,139 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 40px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0));
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #e50914;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.main {
+  padding: 0 40px 40px;
+}
+
+.row {
+  margin-top: 20px;
+}
+
+.row-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.movie-list {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+}
+
+.movie-list::-webkit-scrollbar {
+  height: 8px;
+}
+
+.movie-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.movie-list::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+.movie-card {
+  flex: 0 0 150px;
+  background: #141414;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: scale(1.06) translateY(-4px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.8);
+  z-index: 2;
+}
+
+.movie-poster-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 150%;
+  overflow: hidden;
+  background: #222;
+}
+
+.movie-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.movie-title {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 10px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-meta {
+  font-size: 12px;
+  color: #aaa;
+  padding: 0 10px 10px;
+}
+
+.status {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.status-error {
+  color: #ff6b6b;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 16px 16px 8px;
+  }
+  .main {
+    padding: 0 16px 24px;
+  }
+  .logo {
+    font-size: 22px;
+  }
+}
